@@ -1,0 +1,61 @@
+{
+  "name": "Monad  Mainnet Chain",
+  "chainId": "143",
+  "type": "evm",
+  "isTestChain": false,
+  "eip1559": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "gasCacheDuration": 45000,
+  "price": {
+    "value": "18",
+    "decimals": "2"
+  },
+  "gasLimitOverrides": {
+    "paymasterVerificationGasLimit": "45000"
+  },
+  "simulationGasLimitBuffers": {
+    "verificationGasLimit": "50000"
+  },
+  "paymasterFunding": "100",
+  "paymasterFundingThreshold": "25",
+  "executor": {
+    "workerCount": 1,
+    "workerFunding": "20",
+    "workerFundingThreshold": "5"
+  },
+  "paymentTokens": [
+    {
+      "name": "MON",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "MON",
+      "decimals": 18,
+      "price": {
+        "value": "18",
+        "decimals": "2"
+      }
+    },
+    {
+      "name": "Wrapped MON",
+      "address": "0x3bd359C1119dA7Da1D913D1C4D2B7c461115433A",
+      "symbol": "WMON",
+      "decimals": 18,
+      "price": {
+        "value": "18",
+        "decimals": "2"
+      }
+    },
+    {
+      "name": "USD Coin",
+      "address": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+      "symbol": "USDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    }
+  ]
+}

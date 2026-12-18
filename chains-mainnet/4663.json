@@ -1,0 +1,67 @@
+{
+  "name": "Robinhood Chain",
+  "chainId": "4663",
+  "type": "arbitrum",
+  "isTestChain": false,
+  "eip1559": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "price": {
+    "chainId": "1",
+    "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+  },
+  "paymasterFunding": "0.01",
+  "paymasterFundingThreshold": "0.001",
+  "executor": {
+    "workerCount": 5,
+    "workerFunding": "0.001",
+    "workerFundingThreshold": "0.0005"
+  },
+  "batcher": {
+    "batchGasLimit": "16000000"
+  },
+  "paymentTokens": [
+    {
+      "name": "ETH",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      }
+    },
+    {
+      "name": "Wrapped Ether",
+      "address": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+      "symbol": "WETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "USDe",
+      "address": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+      "symbol": "USDe",
+      "decimals": 18,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "Global Dollar",
+      "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+      "symbol": "USDG",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    }
+  ]
+}

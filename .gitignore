@@ -1,4 +1,7 @@
-keystore
-redis-data
-logs
-.vscode
+node.env
+tsd.env
+*.env
+!*.env.example
+chains/*.json
+logs/
+.DS_Store

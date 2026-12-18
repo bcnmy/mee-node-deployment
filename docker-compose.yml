@@ -1,29 +1,49 @@
 services:
-    node:
-        image: bcnmy/mee-node:1.1.94
-        restart: on-failure
-        environment:
-          - KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
-          - PORT=3000
-          - REDIS_HOST=redis
-          - REDIS_PORT=6379
-          - DOCS_URL=https://documenter.getpostman.com/view/33713944/2sAYBd99Ec
-        ports:
-          - "3000:3000"
-        links:
-          - redis
-        volumes:
-          - ./logs:/usr/src/app/logs
-          - ./keystore:/usr/src/app/keystore
-          - ./chains-testnet:/usr/src/app/chains
-    redis:
-        image: redis:alpine
-        restart: always
-        command: redis-server --dir /data --save 60 1 --appendonly yes --loglevel warning
-        volumes:
-          - ./redis-data:/data
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes --appendfsync everysec --save "" --maxmemory-policy noeviction
+    volumes:
+      - redis-data:/data
+
+  token-storage-detection:
+    image: bcnmy/token-storage-detection:1.5.0-beta.1
+    restart: unless-stopped
+    env_file: tsd.env
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_IS_TLS=false
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8080
+    volumes:
+      # the service reads its config from this file, environment variables alone are not enough
+      - ./tsd.env:/home/nonroot/.env:ro
+    depends_on:
+      - redis
+
+  mee-node:
+    image: bcnmy/mee-node:1.5.0-beta.1
+    restart: unless-stopped
+    env_file: node.env
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - TOKEN_SLOT_DETECTION_SERVER_BASE_URL=http://token-storage-detection:8080
+      - PORT=3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./chains:/usr/src/app/chains:ro
+    depends_on:
+      - redis
+      - token-storage-detection
+    logging:
+      # non-blocking: a stalled log pipe must never block the node
+      driver: local
+      options:
+        mode: non-blocking
+        max-buffer-size: 8m
+
 volumes:
-    keystore:
-    chains:
-    redis-data:
-    logs:
+  redis-data:

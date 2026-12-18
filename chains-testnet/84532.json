@@ -1,46 +1,58 @@
 {
-    "name": "Base Sepolia",
-    "rpc": "<YOUR RPC URL (debug_traceCall enabled)>",
-    "isTestChain": true,
-    "chainId": "84532",
-    "type": "optimism",
-    "eip1559": true,
-    "price": {
-        "chainId": "1",
-        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+  "name": "Base Sepolia",
+  "chainId": "84532",
+  "type": "optimism",
+  "eip1559": true,
+  "isTestChain": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "price": {
+    "type": "fixed",
+    "value": "3000",
+    "decimals": "0"
+  },
+  "paymasterFunding": "0.003",
+  "paymasterFundingThreshold": "0.001",
+  "executor": {
+    "workerCount": 1,
+    "workerFunding": "0.002",
+    "workerFundingThreshold": "0.0005"
+  },
+  "paymentTokens": [
+    {
+      "name": "ETH",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "decimals": 18,
+      "price": {
+        "type": "fixed",
+        "value": "3000",
+        "decimals": "0"
+      }
     },
-    "handleOpsDeposit": "0.01",
-    "paymentTokens": [
-        {
-            "name": "ETH",
-            "address": "0x0000000000000000000000000000000000000000",
-            "symbol": "ETH",
-            "decimals": 18,
-            "price": {
-                "chainId": "1",
-                "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
-            }
-        },
-        {
-            "name": "Wrapped Ether",
-            "address": "0x4200000000000000000000000000000000000006",
-            "symbol": "WETH",
-            "decimals": 18,
-            "price": {
-                "chainId": "1",
-                "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
-            }
-        },
-        {
-            "name": "USD Coin",
-            "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
-            "symbol": "USDC",
-            "decimals": 6,
-            "price": {
-                "value": "1",
-                "decimals": "0"
-            },
-            "permitEnabled": true
-        }
-    ]
+    {
+      "name": "Wrapped Ether",
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "decimals": 18,
+      "price": {
+        "type": "fixed",
+        "value": "3000",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "USD Coin",
+      "address": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "symbol": "USDC",
+      "decimals": 6,
+      "price": {
+        "type": "fixed",
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    }
+  ]
 }

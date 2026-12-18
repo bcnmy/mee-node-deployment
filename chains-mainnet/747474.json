@@ -1,0 +1,89 @@
+{
+  "name": "Katana Mainnet",
+  "chainId": "747474",
+  "type": "optimism",
+  "isTestChain": false,
+  "eip1559": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "gasCacheDuration": 45000,
+  "price": {
+    "chainId": "1",
+    "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+  },
+  "paymasterFunding": "0.01",
+  "paymasterFundingThreshold": "0.001",
+  "executor": {
+    "workerCount": 1,
+    "workerFunding": "0.001",
+    "workerFundingThreshold": "0.0005"
+  },
+  "paymentTokens": [
+    {
+      "name": "ETH",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      }
+    },
+    {
+      "name": "Vault Bridge USDT",
+      "address": "0x2DCa96907fde857dd3D816880A0df407eeB2D2F2",
+      "symbol": "vbUSDT",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Vault Bridge USDC",
+      "address": "0x203a662b0bd271a6ed5a60edfbd04bfce608fd36",
+      "symbol": "vbUSDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "AUSD",
+      "address": "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+      "symbol": "AUSD",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Vault Bridge WBTC",
+      "address": "0x0913da6da4b42f538b445599b46bb4622342cf52",
+      "symbol": "vbWBTC",
+      "decimals": 8,
+      "price": {
+        "chainId": "1",
+        "oracle": "0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Vault Bridge ETH",
+      "address": "0xee7d8bcfb72bc1880d0cf19822eb0a2e6577ab62",
+      "symbol": "vbETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      },
+      "permitEnabled": true
+    }
+  ]
+}

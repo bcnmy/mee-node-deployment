@@ -1,0 +1,44 @@
+{
+  "name": "ApeChain",
+  "chainId": "33139",
+  "type": "arbitrum",
+  "isTestChain": false,
+  "eip1559": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "gasCacheDuration": 45000,
+  "price": {
+    "chainId": "1",
+    "oracle": "0x88db96ca551e0A0a2D8646999410b60197979311"
+  },
+  "paymasterFunding": "10",
+  "paymasterFundingThreshold": "1",
+  "executor": {
+    "workerCount": 1,
+    "workerFunding": "0.1",
+    "workerFundingThreshold": "0.05"
+  },
+  "paymentTokens": [
+    {
+      "name": "APE",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "APE",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x88db96ca551e0A0a2D8646999410b60197979311"
+      }
+    },
+    {
+      "name": "Wrapped ApeCoin",
+      "address": "0x48b62137edfa95a428d35c09e44256a739f6b557",
+      "symbol": "WAPE",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x88db96ca551e0A0a2D8646999410b60197979311"
+      }
+    }
+  ]
+}

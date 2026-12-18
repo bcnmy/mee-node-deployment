@@ -1,0 +1,190 @@
+{
+  "name": "BNB Smart Chain",
+  "chainId": "56",
+  "type": "evm",
+  "isTestChain": false,
+  "eip1559": false,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "minMaxFeePerGas": "50000000",
+  "gasCacheDuration": 20000,
+  "price": {
+    "chainId": "1",
+    "oracle": "0x14e613AC84a31f709eadbdF89C6CC390fDc9540A"
+  },
+  "paymasterFunding": "0.02",
+  "paymasterFundingThreshold": "0.002",
+  "executor": {
+    "workerCount": 5,
+    "workerFunding": "0.001",
+    "workerFundingThreshold": "0.0005"
+  },
+  "paymentTokens": [
+    {
+      "name": "BNB",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "BNB",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x14e613AC84a31f709eadbdF89C6CC390fDc9540A"
+      }
+    },
+    {
+      "name": "Wrapped BNB",
+      "address": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+      "symbol": "WBNB",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x14e613AC84a31f709eadbdF89C6CC390fDc9540A"
+      }
+    },
+    {
+      "name": "USDC (Binance-Peg)",
+      "address": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+      "symbol": "USDC",
+      "decimals": 18,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "USDC (Axelar Wrapped)",
+      "address": "0x4268B8F0B87b6Eae5d897996E6b845ddbD99Adf3",
+      "symbol": "axlUSDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "USDC (cream.finace)",
+      "address": "0xD83C88DB3A6cA4a32FFf1603b0f7DDce01F5f727",
+      "symbol": "crUSDC",
+      "decimals": 8,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "BSC-USD",
+      "address": "0x55d398326f99059fF775485246999027B3197955",
+      "symbol": "BSC-USD",
+      "decimals": 18,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "Aave BNB Smart Chain USDT",
+      "address": "0xa9251ca9de909cb71783723713b21e4233fbf1b1",
+      "symbol": "aBnbUSDT",
+      "decimals": 18,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Aave BNB Smart Chain USDC",
+      "address": "0x00901a076785e0906d1028c7d6372d247bec7d61",
+      "symbol": "aBnbUSDC",
+      "decimals": 18,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Aave BNB Smart Chain ETH",
+      "address": "0x2e94171493fabe316b6205f1585779c887771e2f",
+      "symbol": "aBnbETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Aave BNB Smart Chain BTCB",
+      "address": "0x56a7ddc4e848EbF43845854205ad71D5D5F72d3D",
+      "symbol": "aBnbBTCB",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x85355da30ee4b35F4B30759Bd49a1EBE3fc41Bdb"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Venus USDT",
+      "address": "0xfD5840Cd36d94D7229439859C0112a4185BC0255",
+      "symbol": "vUSDT",
+      "decimals": 8,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "Venus USDC",
+      "address": "0xecA88125a5ADbe82614ffC12D0DB554E2e2867C8",
+      "symbol": "vUSDC",
+      "decimals": 8,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "Venus BNB",
+      "address": "0xA07c5b74C9B40447a954e1466938b865b6BBea36",
+      "symbol": "vBNB",
+      "decimals": 8,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x14e613AC84a31f709eadbdF89C6CC390fDc9540A"
+      }
+    },
+    {
+      "name": "Venus BTC",
+      "address": "0x882C173bC7Ff3b7786CA16dfeD3DFFfb9Ee7847B",
+      "symbol": "vBTC",
+      "decimals": 8,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x85355da30ee4b35F4B30759Bd49a1EBE3fc41Bdb"
+      }
+    },
+    {
+      "name": "Venus ETH",
+      "address": "0xf508fCD89b8bd15579dc79A6827cB4686A3592c8",
+      "symbol": "vETH",
+      "decimals": 8,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      }
+    },
+    {
+      "name": "Venus XVS",
+      "address": "0x151B1e2635A717bcDc836ECd6FbB62B674FE3E1D",
+      "symbol": "vXVS",
+      "decimals": 8,
+      "price": {
+        "chainId": "56",
+        "oracle": "0xBF63F430A79D4036A5900C19818aFf1fa710f206"
+      }
+    }
+  ]
+}
