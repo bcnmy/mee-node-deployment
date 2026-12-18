@@ -1,211 +1,133 @@
-# Mee Node Deployment Guide
+# MEE Node: self-hosted deployment
 
-This repository contains the necessary configuration files to deploy and run a Mee Node. This guide will walk you through the setup process and provide information about node maintenance.
+Run your own MEE node with Docker Compose. It is the same node software Biconomy runs, and it serves the same API, so AbstractJS works against it unchanged: `getQuote`, `signQuote`, `executeSignedQuote`, multichain supertransactions, execution conditions, 7702 accounts and sponsorship.
 
-## Prerequisites
+## What runs
 
-- Docker and Docker Compose installed
-- Access to RPC endpoints for the chains you want to support
-- Sufficient funds in native tokens for the supported chains
+| Service | Image | Purpose |
+|---|---|---|
+| `mee-node` | `bcnmy/mee-node:1.5.0-beta.1` | API, simulation, execution on every configured chain |
+| `token-storage-detection` | `bcnmy/token-storage-detection:1.5.0-beta.1` | Finds ERC-20 balance slots so the node can simulate with token balance overrides (for example funds a bridge will deliver) |
+| `redis` | `redis:7-alpine` | Queues, quotes and supertransaction state |
 
-## Setting Up a Node
+```mermaid
+flowchart LR
+  App[Your app + AbstractJS] -->|quote / execute| Node[mee-node :3000]
+  Backend[Your backend] -.->|approves sponsored stx| App
+  Node --> Redis[(redis)]
+  Node --> TSD[token-storage-detection]
+  Node -->|RPC| Chains[(EVM chains)]
+  TSD -->|RPC| Chains
+```
 
-### 1. Clone the Repository
+Images are `linux/amd64`. Measured memory on 2026-12-18 with two chains: mee-node 620 to 730 MiB, token-storage-detection 15 to 20 MiB idle (it starts Anvil forks on demand, capped by `ANVIL_MEMORY_LIMIT`), Redis 35 MiB.
+
+## Requirements
+
+- A Linux amd64 host with Docker and Docker Compose.
+- An RPC per chain that supports `debug_traceCall` (and the debug API with struct logs for token-storage-detection). The node simulates every userOp before execution.
+- If your chain configs price gas tokens with Chainlink oracles on Ethereum (the mainnet templates do), an Ethereum chain config (`1.json`) with a working RPC.
+- A node key funded with native gas on every chain you configure (see "Funding").
+
+## Setup
 
 ```bash
 git clone https://github.com/bcnmy/mee-node-deployment
 cd mee-node-deployment
-```
 
-### 2. Configure Chain RPC URLs
+cp node.env.example node.env && chmod 600 node.env   # set NODE_PRIVATE_KEY, SPONSORSHIP_GAS_TANK_OWNER
+cp tsd.env.example tsd.env && chmod 600 tsd.env      # set <CHAIN>_RPC for your chains
 
-1. Navigate to the appropriate chains folder:
-   - `chains-prod/` for mainnet networks
-   - `chains-testnet/` for testnet networks
+cp chains-mainnet/8453.json chains-mainnet/1.json chains/   # every chain you serve
+# edit chains/*.json: put your RPC URL in "rpcs"
 
-2. For each chain you want to support, create a JSON file with the RPC configuration.
-
-> **Note**: For mainnet node operators, it's recommended to support all 9 mainnet networks from the `chains-prod` folder.
-
-### 3. Configure Docker Compose
-
-1. Open `docker-compose.yml` and ensure the volumes section points to your chosen chains folder:
-   ```yaml
-   volumes:
-     - ./chains-testnet:/app/chains  # Change to chains-prod for mainnet
-   ```
-
-2. You can support both mainnet and testnet by adding JSON files to the loaded chains folder.
-
-### 4. Set Up Environment Variables
-
-You can provide environment variables in two ways:
-
-1. Create a `.env` file with the following minimum configuration:
-   ```env
-   KEY=<your-private-key>
-   PORT=3000
-   REDIS_HOST=redis
-   REDIS_PORT=6379
-   ```
-   
-   To use the `.env` file, run Docker Compose with the `--env-file` flag:
-   ```bash
-   docker compose --env-file .env up -d
-   ```
-   Or you can add the `env_file` directive to your `docker-compose.yml`:
-   ```yaml
-   services:
-     node:
-       env_file:
-         - .env
-   ```
-
-2. Or provide them directly in the `docker-compose.yml` file as shown in the example:
-   ```yaml
-   environment:
-     - KEY=<your-private-key>
-     - PORT=3000
-     - REDIS_HOST=redis
-     - REDIS_PORT=6379
-   ```
-
-> **Note**: If you're using your own Redis instance, update `REDIS_HOST` and `REDIS_PORT` accordingly.
-
-### 5. Fund Your Node
-
-Ensure your node's private key address is funded with sufficient native tokens on all supported chains. Recommended minimum funding:
-
-| Chain | Minimum Native Token |
-|-------|---------------------|
-| ETH-based chains | 0.05 ETH |
-| Gnosis Chain | 100 xDAI |
-| BSC | 0.17 BNB |
-| Sonic Chain | 50 S |
-| Polygon | 500 POL |
-| Avax C-Chain | 5 AVAX |
-
-### 6. Start the Node
-
-```bash
 docker compose up -d
+curl localhost:3000/v1/info
 ```
 
-Upon successful startup, you should see logs indicating:
-- Node initialization
-- Chain health checks
-- Simulator status
+On first start, per chain, the node deploys its paymaster, funds its EntryPoint deposit (`paymasterFunding`), whitelists its executor EOAs and funds them (`executor.workerFunding`). Logs show `Paymaster contract deployed and funded.` and `Workers whitelisted.`
 
-## Additional Configuration Options
+## Chain configs
 
-The following environment variables can be added to your `.env` file for additional configuration:
+The node loads every `*.json` in `./chains`. Templates:
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `FEE_BENEFICIARY` | Address that collects node fees | Node's private key address |
-| `FEE_PERCENTAGE` | Percentage added to gas fees | 10 |
-| `GATEWAY_URL` | Biconomy Network URL | Required for mainnet |
-| `ENV_ENC_PASSWORD` | Password for encrypted key file | - |
-| `USEROP_MIN_EXEC_WINDOW_DURATION` | Minimum execution window (seconds) | 180 |
-| `USEROP_MAX_EXEC_WINDOW_DURATION` | Maximum execution window (seconds) | 600 |
-| `USEROP_MAX_WAIT_BEFORE_EXEC_START` | Maximum future execution time (seconds) | 300 |
-| `USEROP_TRACE_CALL_SIMULATION_POLL_INTERVAL` | Simulation check interval (seconds) | 2 |
-| `USEROP_SAFE_WINDOW_BEFORE_EXEC_END` | Early execution threshold (seconds) | 30 |
-| `MAX_CALLDATA_GAS_LIMIT` | Maximum calldata gas limit | 330000001 |
-| `HEALTH_CHECK_INTERVAL` | How often the node performs chain health checks (seconds) | 300 |
-| `GLUEX_PARTNER_UNIQUE_ID` | Partner ID for GlueX integration | - |
-| `GLUEX_API_KEY` | API key for GlueX integration | - |
+- `chains-mainnet/`: Biconomy's production configs (payment tokens, oracles, gas settings) with the RPC removed. Tune funding and worker counts to your volume.
+- `chains-testnet/`: Base Sepolia and Arbitrum Sepolia, used for the end-to-end test below. Prices are fixed, so no Ethereum config is needed.
 
-## Loading Encrypted Private Key
+Key fields:
 
-Instead of providing the raw private key, you can use an encrypted key file:
+| Field | Meaning |
+|---|---|
+| `rpcs` | 1 to 5 RPC URLs, first is primary. Must support `debug_traceCall` |
+| `type` | `evm`, `optimism` or `arbitrum` (L1 data fee handling) |
+| `price` | Native token price: `{ "chainId": "1", "oracle": "<Chainlink feed>" }` or `{ "type": "fixed", "value": "3000", "decimals": "0" }` |
+| `paymentTokens` | Tokens users may pay fees with (at least one) |
+| `paymasterFunding` / `paymasterFundingThreshold` | EntryPoint deposit the node keeps for its paymaster |
+| `executor.workerCount` / `workerFunding` / `workerFundingThreshold` | Executor EOAs per chain and how much native gas each is topped up with |
+| `executionBaseFeeMultiplier` | EIP-1559 chains: bundle `maxFeePerGas` headroom over the base fee (default 2) |
 
-1. Install the ChainLink env-enc package:
-   ```bash
-   npm install -g @chainlink/env-enc
-   ```
+For token-storage-detection, set `<CHAIN>_RPC` in `tsd.env` for each chain. Names: `ETHEREUM`, `BASE`, `ARBITRUM`, `OPTIMISM`, `POLYGON`, `BSC`, `GNOSIS`, `AVALANCHE`, `SONIC`, `UNICHAIN`, `WORLDCHAIN`, `SEI`, `KATANA`, `HYPEREVM`, `PLASMA`, `MONAD`, `APECHAIN`, `ROBINHOOD`, and testnets such as `BASESEPOLIA`, `ARBITRUMSEPOLIA`. A chain without an RPC there is skipped, and simulations with token overrides on it fail with `Failed to detect token slot`.
 
-2. Generate encrypted key:
-   ```bash
-   npx env-enc set-pw
-   npx env-enc set
-   ```
-   When prompted, enter "KEY" as the variable name and your private key as the value.
+## Sponsorship
 
-3. Rename the generated file to `key.enc` and place it in the `./keystore` folder.
+With sponsorship your users pay nothing. The node skips the payment userOp and pays all gas from its executor EOAs. To stop anyone else from spending your gas through the node's public API, the node executes a sponsored supertransaction only with an approval signed by your key.
 
-4. In your `.env` file, replace the `KEY` variable with:
-   ```env
-   ENV_ENC_PASSWORD=<your-encryption-password>
-   ```
+1. In `node.env`: keep `TRUSTED_GAS_TANK_ADDRESS=0x18eAc826f3dD77d065E75E285d3456B751AC80d5` (the address AbstractJS uses for `sponsorship: true`) and set `SPONSORSHIP_GAS_TANK_OWNER` to the address of a key only your backend holds.
+2. In the app: `getQuote({ ..., sponsorship: true })`, then `signQuote` as today.
+3. Send the signed quote to your backend, which checks the request and adds the approval (`examples/approve-sponsorship.ts`), then call `executeSignedQuote` with the result.
 
-## Any Gas Token Support
+The approval covers this node, this supertransaction, its payment userOp, the number of userOps and the execution window, so it cannot be reused.
 
-If you want to support additional gas tokens beyond what's explicitly allowed by the chain configuration, you can activate GlueX integration. This feature enables users to pay for transaction execution using any supported token, while your node receives the native coin.
+On mainnet, `sponsorship: true` puts the payment userOp on Base (8453), so `./chains` must include Base. It is skipped, so no gas is spent on it. On testnets, pass `sponsorshipOptions` naming a testnet chain (see `examples/cross-chain-client.ts`).
 
-GlueX integration works by automatically swapping the user's chosen token into the native coin required for execution. This means:
-- Users can spend any supported token
-- Your node receives the native coin for gas fees
-- The swap happens automatically as part of the transaction
+## Connecting AbstractJS
 
-To activate GlueX support, add the following environment variables to your configuration:
-```env
-GLUEX_PARTNER_UNIQUE_ID=<your-partner-id>
-GLUEX_API_KEY=<your-api-key>
+```ts
+const meeClient = await createMeeClient({ account, url: "https://mee.example.com/v1" })
 ```
 
-## Node Maintenance
+Everything else stays as it is. `examples/cross-chain-client.ts` is a full sponsored cross-chain flow: a source step, then a destination step with a `balanceOf >= amount` condition, `upperBoundTimestamp` and `executionSimulationRetryDelay`, which the node re-simulates until the bridged funds arrive.
 
-### Monitoring Node Health
+Tested end to end on 2026-12-18 with this compose file and the testnet templates (7702 EOA, MEE 2.2.3, AbstractJS 2.0.3, sponsored): the source step mined on Base Sepolia, the destination step mined on Arbitrum Sepolia 4 seconds after the funds arrived. Supertransaction `0x03b31b08ee2f459d324d14781131c0854fa5611cd46463e3c60740bc4a20ebe5`.
 
-1. Check the node status endpoint:
-   ```
-   http://localhost:3000/v3/info
-   ```
+## Funding
 
-2. Monitor chain health status in the response. A healthy chain status looks like:
-   ```json
-   {
-     "chainId": "11155420",
-     "name": "OP Sepolia",
-     "healthCheck": {
-       "rpcOperational": true,
-       "debugTraceCallSupported": true,
-       "nativeBalance": "528841195784636675",
-       "nonce": 5055,
-       "execQueueActiveJobs": 0,
-       "execQueuePendingJobs": 0,
-       "lastChecked": 1743538429111,
-       "status": "healthy"
-     }
-   }
-   ```
+The node key pays for the paymaster deposit and tops up the executor EOAs, which pay the gas of every bundle. With sponsorship nothing flows back, so watch the balances:
 
-### Balance Management
+- node address: `GET /v1/info` (`node`)
+- executor EOAs and paymaster: node logs at start, per chain
 
-1. Regularly monitor native token balances across all supported chains
-2. Swap earned ERC20 tokens for native tokens when needed
-3. Maintain sufficient funding for gas fees
+Keep the node address and the executor EOAs funded on every chain. Bundles fail when an executor cannot cover `gasLimit * maxFeePerGas`.
 
-### Troubleshooting
+## Operations
 
-If a chain shows unhealthy status:
-```json
-{
-  "chainId": "421614",
-  "name": "Arbitrum Sepolia",
-  "healthCheck": {
-    "status": "not-healthy",
-    "reason": "native coin balance too low"
-  }
-}
-```
+| Task | How |
+|---|---|
+| Health | `GET /v1/info` (version, node address, supported chains and gas tokens) |
+| Supertransaction status | `GET /v1/explorer/<supertransaction hash>` |
+| Logs | `docker compose logs -f mee-node` |
+| Upgrade | change the image tags in `docker-compose.yml`, `docker compose up -d` |
+| Add a chain | add `chains/<id>.json` and `<CHAIN>_RPC` in `tsd.env`, fund the node key, `docker compose up -d --force-recreate` |
 
-Take appropriate action based on the reported reason:
-- Add more native tokens if balance is low
-- Check RPC connectivity if RPC is not operational
-- Review execution queue if jobs are stuck
+Config and env are read at start, so restart the node after any change. Redis holds in-flight supertransactions; keep its volume across restarts.
 
-## Support
+## Security
 
-For additional support or questions, please refer to the project documentation or contact the development team.
+- `node.env` holds the node key. Keep it `chmod 600`, out of git, and on a host only you control.
+- The node API has no authentication. Without an approval, sponsored supertransactions are refused. Non-sponsored ones are paid by the user to your node. Put the node behind TLS (a reverse proxy) and restrict access if only your app uses it.
+- The sponsorship approver key belongs in your backend, never in the app.
+
+## Troubleshooting
+
+| Symptom | Cause |
+|---|---|
+| node exits with a config error | a chain file does not match the schema: `rpcs` must be an array, `paymentTokens` must not be empty |
+| token-storage-detection exits with `path not found` | `tsd.env` is not mounted at `/home/nonroot/.env` |
+| `Failed to detect token slot` | token-storage-detection is down, or has no RPC for that chain |
+| `Invalid sponsorship payment userOp. Signature verification failed` | approval missing, signed by a key other than `SPONSORSHIP_GAS_TANK_OWNER`, or for a different node or quote |
+| `Supertransactions cannot mix testnet and mainnet instructions` | sponsored testnet quote without `sponsorshipOptions` (default payment chain is Base mainnet) |
+| `Execution deadline limit exceeded` | the supertransaction was not executable within its window, for example the destination condition never held |
+
+## Changes from the previous version of this repo
+
+The previous version (node 1.1.94, 2025) no longer works with current images: the key variable is now `NODE_PRIVATE_KEY` with `NODE_ID`, chain files need `rpcs` (array) and at least one payment token, the gateway is gone, and the token-storage-detection service is required.

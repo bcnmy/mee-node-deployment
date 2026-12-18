@@ -1,0 +1,162 @@
+{
+  "name": "Ethereum",
+  "chainId": "1",
+  "type": "evm",
+  "isTestChain": false,
+  "eip1559": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "price": {
+    "chainId": "1",
+    "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+  },
+  "paymasterFunding": "0.03",
+  "paymasterFundingThreshold": "0.003",
+  "executor": {
+    "workerCount": 4,
+    "workerFunding": "0.01",
+    "workerFundingThreshold": "0.005"
+  },
+  "paymentTokens": [
+    {
+      "name": "ETH",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      }
+    },
+    {
+      "name": "Wrapped Ether",
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "symbol": "WETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      }
+    },
+    {
+      "name": "Aave Ethereum WETH",
+      "address": "0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8",
+      "symbol": "aEthWETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "ChainLink Token",
+      "address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+      "symbol": "LINK",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x2c1d072e956AFFC0D435Cb7AC38EF18d24d9127c"
+      }
+    },
+    {
+      "name": "USD Coin",
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "symbol": "USDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Wrapped liquid staked Ether 2.0",
+      "address": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "symbol": "wstETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0xCfE54B5cD566aB89272946F602D76Ea879CAb4a8"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Tether USD",
+      "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "symbol": "USDT",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "Aave Ethereum USDT",
+      "address": "0x23878914efe38d27c4d67ab83ed1b93a74d4086a",
+      "symbol": "aEthUSDT",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Aave Ethereum USDC",
+      "address": "0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c",
+      "symbol": "aEthUSDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Aave Ethereum WETH",
+      "address": "0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8",
+      "symbol": "aEthWETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Aave Ethereum AAVE",
+      "address": "0xA700b4eB416Be35b2911fd5Dee80678ff64fF6C9",
+      "symbol": "aEthAAVE",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x547a514d5e3769680Ce22B2361c10Ea13619e8a9"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Aave Ethereum DAI",
+      "address": "0x018008bfb33d285247A21d44E50697654f754e63",
+      "symbol": "aEthDAI",
+      "decimals": 18,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Aave Ethereum WBTC",
+      "address": "0x5Ee5bf7ae06D1Be5997A1A72006FE6C607eC6DE8",
+      "symbol": "aEthWBTC",
+      "decimals": 8,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x85355da30ee4b35F4B30759Bd49a1EBE3fc41Bdb"
+      },
+      "permitEnabled": true
+    }
+  ]
+}

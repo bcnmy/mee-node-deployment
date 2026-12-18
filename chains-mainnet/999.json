@@ -1,0 +1,80 @@
+{
+  "name": "HyperEVM",
+  "chainId": "999",
+  "type": "evm",
+  "isTestChain": false,
+  "eip1559": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "gasPriceMode": "fast",
+  "gasCacheDuration": 30000,
+  "price": {
+    "value": "500",
+    "decimals": "1"
+  },
+  "paymasterFunding": "0.5",
+  "paymasterFundingThreshold": "0.05",
+  "executor": {
+    "workerCount": 5,
+    "workerFunding": "0.1",
+    "workerFundingThreshold": "0.05"
+  },
+  "batcher": {
+    "batchGasLimit": "2800000"
+  },
+  "paymentTokens": [
+    {
+      "name": "HYPE",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "HYPE",
+      "decimals": 18,
+      "price": {
+        "value": "300",
+        "decimals": "1"
+      }
+    },
+    {
+      "name": "Wrapped HYPE",
+      "address": "0x5555555555555555555555555555555555555555",
+      "symbol": "WHYPE",
+      "decimals": 18,
+      "price": {
+        "value": "300",
+        "decimals": "1"
+      }
+    },
+    {
+      "name": "Looped HYPE",
+      "address": "0x5748ae796ae46a4f1348a1693de4b50560485562",
+      "symbol": "LHYPE",
+      "decimals": 18,
+      "price": {
+        "value": "300",
+        "decimals": "1"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Staked HYPE",
+      "address": "0xffaa4a3d97fe9107cef8a3f48c069f577ff76cc1",
+      "symbol": "stHYPE",
+      "decimals": 18,
+      "price": {
+        "value": "300",
+        "decimals": "1"
+      }
+    },
+    {
+      "name": "USDT0",
+      "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+      "symbol": "USDT0",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    }
+  ]
+}

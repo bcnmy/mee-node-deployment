@@ -1,0 +1,85 @@
+{
+  "name": "Plasma Mainnet",
+  "chainId": "9745",
+  "type": "evm",
+  "isTestChain": false,
+  "eip1559": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "gasCacheDuration": 45000,
+  "price": {
+    "chainId": "9745",
+    "oracle": "0xF932477C37715aE6657Ab884414Bd9876FE3f750"
+  },
+  "paymasterFunding": "1",
+  "paymasterFundingThreshold": "0.1",
+  "executor": {
+    "workerCount": 5,
+    "workerFunding": "0.001",
+    "workerFundingThreshold": "0.0001"
+  },
+  "paymentTokens": [
+    {
+      "name": "XPL",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "XPL",
+      "decimals": 18,
+      "price": {
+        "chainId": "9745",
+        "oracle": "0xF932477C37715aE6657Ab884414Bd9876FE3f750"
+      }
+    },
+    {
+      "name": "USDT0",
+      "address": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+      "symbol": "USDT0",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Staked USDe",
+      "address": "0x211Cc4DD073734dA055fbF44a2b4667d5E5fE5d2",
+      "symbol": "sUSDe",
+      "decimals": 18,
+      "price": {
+        "chainId": "9745",
+        "oracle": "0x0ca32ed285ADDf84E8491f5EDB835E10635945A2"
+      }
+    },
+    {
+      "name": "Wrapped eETH",
+      "address": "0xA3D68b74bF0528fdD07263c60d6488749044914b",
+      "symbol": "sUSDe",
+      "decimals": 18,
+      "price": {
+        "chainId": "9745",
+        "oracle": "0xBfEd4ef33B8ec58bC15fcbb4a0f934A812d5D7b5"
+      }
+    },
+    {
+      "name": "USDe",
+      "address": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+      "symbol": "USDe",
+      "decimals": 18,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "WETH",
+      "address": "0x9895D81bB462A195b4922ED7De0e3ACD007c32CB",
+      "symbol": "WETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "9745",
+        "oracle": "0x43A7dd2125266c5c4c26EB86cd61241132426Fe7"
+      }
+    }
+  ]
+}

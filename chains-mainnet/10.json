@@ -1,0 +1,108 @@
+{
+  "name": "Optimism",
+  "chainId": "10",
+  "type": "optimism",
+  "isTestChain": false,
+  "eip1559": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "price": {
+    "chainId": "1",
+    "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+  },
+  "paymasterFunding": "0.01",
+  "paymasterFundingThreshold": "0.001",
+  "executor": {
+    "workerCount": 5,
+    "workerFunding": "0.0001",
+    "workerFundingThreshold": "0.00005"
+  },
+  "batcher": {
+    "batchGasLimit": "20000000"
+  },
+  "paymentTokens": [
+    {
+      "name": "ETH",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      }
+    },
+    {
+      "name": "Wrapped Ether",
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      }
+    },
+    {
+      "name": "Aave Optimism WETH",
+      "address": "0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8",
+      "symbol": "aOptWETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "ChainLink Token",
+      "address": "0x350a791Bfc2C21F9Ed5d10980Dad2e2638ffa7f6",
+      "symbol": "LINK",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x2c1d072e956AFFC0D435Cb7AC38EF18d24d9127c"
+      }
+    },
+    {
+      "name": "USD Coin",
+      "address": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "symbol": "USDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "USD Coin (Bridged)",
+      "address": "0x7F5c764cBc14f9669B88837ca1490cCa17c31607",
+      "symbol": "USDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "Wrapped liquid staked Ether 2.0",
+      "address": "0x1F32b1c2345538c0c6f582fCB022739c4A194Ebb",
+      "symbol": "wstETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0xCfE54B5cD566aB89272946F602D76Ea879CAb4a8"
+      }
+    },
+    {
+      "name": "Tether USD",
+      "address": "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58",
+      "symbol": "USDT",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    }
+  ]
+}

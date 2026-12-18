@@ -1,0 +1,163 @@
+{
+  "name": "Base",
+  "chainId": "8453",
+  "type": "optimism",
+  "isTestChain": false,
+  "eip1559": true,
+  "rpcs": [
+    "https://YOUR_RPC_URL (must support debug_traceCall)"
+  ],
+  "price": {
+    "chainId": "1",
+    "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+  },
+  "paymasterFunding": "0.05",
+  "paymasterFundingThreshold": "0.005",
+  "executor": {
+    "workerCount": 5,
+    "workerFunding": "0.001",
+    "workerFundingThreshold": "0.0005"
+  },
+  "batcher": {
+    "batchGasLimit": "16600000"
+  },
+  "paymentTokens": [
+    {
+      "name": "ETH",
+      "address": "0x0000000000000000000000000000000000000000",
+      "symbol": "ETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      }
+    },
+    {
+      "name": "Prompt",
+      "address": "0x30c7235866872213f68cb1f08c37cb9eccb93452",
+      "symbol": "PROMPT",
+      "decimals": 18,
+      "price": {
+        "value": "30",
+        "decimals": "2"
+      }
+    },
+    {
+      "name": "Wrapped Ether",
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      }
+    },
+    {
+      "name": "Aave Base WETH",
+      "address": "0xD4a0e0b9149BCee3C920d2E00b5dE09138fd8bb7",
+      "symbol": "aBasWETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "ChainLink Token",
+      "address": "0x88Fb150BDc53A65fe94Dea0c9BA0a6dAf8C6e196",
+      "symbol": "LINK",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x2c1d072e956AFFC0D435Cb7AC38EF18d24d9127c"
+      }
+    },
+    {
+      "name": "USDC",
+      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "symbol": "USDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "USDC (Axelar Wrapped)",
+      "address": "0xEB466342C4d449BC9f53A865D5Cb90586f405215",
+      "symbol": "axlUSDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Wrapped liquid staked Ether 2.0",
+      "address": "0xc1CBa3fCea344f92D9239c08C0568f6F2F0ee452",
+      "symbol": "wstETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0xCfE54B5cD566aB89272946F602D76Ea879CAb4a8"
+      }
+    },
+    {
+      "name": "Steakhouse USDC",
+      "address": "0xbeeF010f9cb27031ad51e3333f9aF9C6B1228183",
+      "symbol": "steakUSDC",
+      "decimals": 18,
+      "price": {
+        "value": "1070000",
+        "decimals": "6"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Aave Base USDC",
+      "address": "0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB",
+      "symbol": "aBasUSDC",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Moonwell Flagship ETH",
+      "address": "0xa0e430870c4604ccfc7b38ca7845b1ff653d0ff1",
+      "symbol": "mwETH",
+      "decimals": 18,
+      "price": {
+        "chainId": "1",
+        "oracle": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+      },
+      "permitEnabled": true
+    },
+    {
+      "name": "Tether USD",
+      "address": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+      "symbol": "USDT",
+      "decimals": 6,
+      "price": {
+        "value": "1",
+        "decimals": "0"
+      }
+    },
+    {
+      "name": "Coinbase Wrapped BTC",
+      "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "symbol": "cbBTC",
+      "decimals": 8,
+      "price": {
+        "chainId": "1",
+        "oracle": "0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c"
+      },
+      "permitEnabled": true
+    }
+  ]
+}
