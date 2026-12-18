@@ -6,8 +6,8 @@ Run your own MEE node with Docker Compose. It is the same node software Biconomy
 
 | Service | Image | Purpose |
 |---|---|---|
-| `mee-node` | `bcnmy/mee-node:1.5.0-beta.1` | API, simulation, execution on every configured chain |
-| `token-storage-detection` | `bcnmy/token-storage-detection:1.5.0-beta.1` | Finds ERC-20 balance slots so the node can simulate with token balance overrides (for example funds a bridge will deliver) |
+| `mee-node` | `bcnmy/mee-node:1.5.0` | API, simulation, execution on every configured chain |
+| `token-storage-detection` | `bcnmy/token-storage-detection:1.5.0` | Finds ERC-20 balance slots so the node can simulate with token balance overrides (for example funds a bridge will deliver) |
 | `redis` | `redis:7-alpine` | Queues, quotes and supertransaction state |
 
 ```mermaid

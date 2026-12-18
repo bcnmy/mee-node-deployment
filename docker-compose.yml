@@ -7,7 +7,7 @@ services:
       - redis-data:/data
 
   token-storage-detection:
-    image: bcnmy/token-storage-detection:1.5.0-beta.1
+    image: bcnmy/token-storage-detection:1.5.0
     restart: unless-stopped
     env_file: tsd.env
     environment:
@@ -23,7 +23,7 @@ services:
       - redis
 
   mee-node:
-    image: bcnmy/mee-node:1.5.0-beta.1
+    image: bcnmy/mee-node:1.5.0
     restart: unless-stopped
     env_file: node.env
     environment:
