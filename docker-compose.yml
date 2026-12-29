@@ -23,7 +23,7 @@ services:
       - redis
 
   mee-node:
-    image: bcnmy/mee-node:1.5.0
+    image: bcnmy/mee-node:1.5.1
     restart: unless-stopped
     env_file: node.env
     environment:
